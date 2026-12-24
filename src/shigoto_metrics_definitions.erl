@@ -26,6 +26,7 @@ which is excluded on purpose; it has no bounded counter or histogram shape.
 -define(DURATION_BUCKETS, [0.005, 0.01, 0.05, 0.1, 0.5, 1, 5, 10, 30, 60, 300]).
 -define(WAIT_BUCKETS, [0.01, 0.05, 0.1, 0.5, 1, 5, 10, 30, 60, 300]).
 
+-doc "Declare every shigoto Prometheus counter and histogram in the default registry.".
 -spec declare() -> ok.
 declare() ->
     counters(),
