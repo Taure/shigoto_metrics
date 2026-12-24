@@ -34,6 +34,7 @@ throws, which would silently blank out every metric.
 
 -define(LABEL_MAX, 128).
 
+-doc "Attach the handler to every exported shigoto telemetry event under `HandlerId`. Idempotent.".
 -spec attach(term()) -> ok.
 attach(HandlerId) ->
     case telemetry:attach_many(HandlerId, ?EVENTS, fun ?MODULE:handle/4, []) of
@@ -41,11 +42,13 @@ attach(HandlerId) ->
         {error, already_exists} -> ok
     end.
 
+-doc "Detach the handler attached under `HandlerId`. Detaching an unknown id is a no-op.".
 -spec detach(term()) -> ok.
 detach(HandlerId) ->
     _ = telemetry:detach(HandlerId),
     ok.
 
+-doc "Telemetry handler: update the metrics for one shigoto event. Never raises; a bad event is logged and swallowed.".
 -spec handle(telemetry:event_name(), map(), map(), term()) -> ok.
 handle(Event, Measurements, Meta, Config) ->
     try
